@@ -276,7 +276,7 @@ button:active,.copy:active,.btn:active,.tile:active{transform:scale(.97)}
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mokki">
 <link rel="apple-touch-icon" href="/app/ikon-180.png">
-<style>
+<style id="fmt-toggle">.fmt{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0}.fmt button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:inherit;border-radius:999px;padding:5px 11px;cursor:pointer}.fmt button.on{background:#181800;color:#f7f7e3;border-color:#181800}</style><style>
 .logginn{max-width:440px;margin:28px 0}.logginn input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:10px;margin:10px 0 12px;background:var(--paper,#fff);color:inherit}
 .logginn button{font:inherit;font-weight:600;font-size:15px;background:var(--ink,#11271F);color:#fff;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;min-height:44px}.logginn .liten{color:var(--muted);font-size:14px;margin:10px 0 0}
 .adminlinje{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--tint);border-radius:var(--r,14px);padding:12px 16px;margin:18px 0 0;font-size:14px}
@@ -480,4 +480,4 @@ if(inst&&!app){let ventende=null;addEventListener('beforeinstallprompt',e=>{e.pr
 } else if(inst) inst.remove();
 })();
 </script>
-</body></html>
+<script>document.querySelectorAll('figure.ad').forEach(f=>{const i=f.querySelector('img[src*="_9x16.webp"]'),l=f.querySelector('a[href*="_1x1.webp"]');if(!i||!l)return;const v=i.getAttribute('src'),k=l.getAttribute('href'),d=document.createElement('div');d.className='fmt';[['9:16 Story',v,1920],['1:1 Feed',k,1080]].forEach(([t,u,h],n)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(!n)b.className='on';b.onclick=()=>{i.src=u;i.height=h;l.href=u;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};d.appendChild(b)});l.href=v;l.after(d)});</script></body></html>
